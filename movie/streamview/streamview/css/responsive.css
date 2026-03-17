@@ -1,0 +1,129 @@
+/* ============================================================
+   StreamView – Responsive CSS
+   Breakpoints: 1200px, 900px, 640px, 480px
+   ============================================================ */
+
+/* ── LARGE DESKTOP ────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .hero-mosaic { width: 40%; }
+  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+}
+
+/* ── TABLET / SMALL DESKTOP ──────────────────────────────── */
+@media (max-width: 900px) {
+  /* Navbar */
+  .nav-links  { display: none; }
+  .nav-search { display: none; }
+  .hamburger  { display: flex; }
+
+  /* Hero */
+  .hero-mosaic { display: none; }
+  .hero { height: 78vh; padding-bottom: 48px; }
+  .hero-content { max-width: 100%; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+
+  /* About page */
+  .about-banner { flex-direction: column; }
+  .about-banner-visual { flex: unset; width: 100%; }
+  .mission-section { flex-direction: column; gap: 32px; }
+  .mission-visual { flex: unset; width: 100%; }
+
+  /* Contact */
+  .contact-layout { grid-template-columns: 1fr; }
+
+  /* Login */
+  .login-visual { display: none; }
+  .login-page   { grid-template-columns: 1fr; }
+}
+
+/* ── MOBILE ───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* Base */
+  .section { padding: 36px 4vw; }
+  .container { padding: 0 4vw; }
+
+  /* Hero */
+  .hero {
+    height: auto; min-height: 70vh;
+    padding: calc(var(--nav-h) + 20px) 5vw 48px;
+    align-items: flex-start;
+  }
+  .hero-title { font-size: 3rem; }
+  .hero-cta { justify-content: flex-start; }
+  .hero-stats { gap: 18px; flex-wrap: wrap; }
+  .hero-dots { display: none; }
+
+  /* Platform tabs */
+  .platform-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 8px; }
+  .platform-tab  { white-space: nowrap; }
+
+  /* Movie cards */
+  .movie-card { flex: 0 0 145px; }
+
+  /* Trending cards */
+  .trend-card { flex: 0 0 240px; height: 150px; }
+
+  /* Section header */
+  .section-header { flex-wrap: wrap; gap: 8px; }
+  .section-title  { font-size: 1.4rem; }
+
+  /* Footer */
+  .footer-grid   { grid-template-columns: 1fr; gap: 24px; }
+  .footer-bottom { flex-direction: column; text-align: center; gap: 12px; }
+
+  /* Page hero */
+  .page-hero { padding-top: calc(var(--nav-h) + 24px); }
+  .page-hero h1 { font-size: 2rem; }
+
+  /* Chips */
+  .chip-row { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 6px; }
+  .chip     { white-space: nowrap; flex-shrink: 0; }
+
+  /* Filters bar */
+  .filters-bar { gap: 8px; }
+  .view-toggle { flex-shrink: 0; }
+
+  /* Movies grid */
+  .movies-grid  { grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); }
+  .genre-cards  { grid-template-columns: repeat(2, 1fr); }
+  .team-grid    { grid-template-columns: repeat(2, 1fr); }
+  .values-grid  { grid-template-columns: 1fr; }
+
+  /* Contact */
+  .form-row { grid-template-columns: 1fr; }
+  .social-row { flex-wrap: wrap; }
+
+  /* Login */
+  .login-form-panel { padding: 24px; }
+  .login-box { max-width: 100%; }
+  .auth-tabs { margin-bottom: 24px; }
+  .social-logins { flex-direction: column; }
+
+  /* Featured banner */
+  .featured-banner { flex-direction: column; text-align: center; }
+  .fb-emoji { display: none; }
+
+  /* Pagination */
+  .pagination { flex-wrap: wrap; }
+
+  /* About timeline */
+  .timeline-list { padding-left: 24px; }
+}
+
+/* ── EXTRA SMALL ──────────────────────────────────────────── */
+@media (max-width: 380px) {
+  .hero-title { font-size: 2.4rem; }
+  .movie-card { flex: 0 0 130px; }
+  .team-grid  { grid-template-columns: 1fr; }
+  .genre-cards { grid-template-columns: 1fr; }
+  .ab-block { flex: 0 0 100%; }
+}
+
+/* ── PRINT ────────────────────────────────────────────────── */
+@media print {
+  .navbar, .mobile-menu, .footer, .toast, .hero-dots { display: none; }
+  .page-hero { padding-top: 20px; }
+  body { background: #fff; color: #000; }
+}

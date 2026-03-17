@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Categories – StreamView</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+  <style>
+    .genre-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px; padding: 0 5vw 40px;
+    }
+    .genre-card {
+      border-radius: var(--radius-lg); overflow: hidden; cursor: pointer;
+      aspect-ratio: 16/9; position: relative;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .genre-card:hover { transform: scale(1.04) translateY(-3px); box-shadow: var(--shadow); }
+    .genre-card:hover .gc-overlay { opacity: 1; }
+    .gc-bg { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size: 3rem; }
+    .gc-overlay {
+      position:absolute; inset:0; opacity:0; transition:opacity 0.2s;
+      background: rgba(229,9,20,0.25); display:flex; align-items:center; justify-content:center;
+    }
+    .gc-play { font-size:1.4rem; color:#fff; }
+    .gc-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 24px 16px 14px;
+      background: linear-gradient(to top, rgba(0,0,0,0.88), transparent);
+    }
+    .gc-name  { font-family:'Bebas Neue',cursive; font-size: 1.3rem; letter-spacing: 1px; }
+    .gc-count { font-size: 0.72rem; color: #8888a8; margin-top: 2px; }
+    .platform-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 14px;
+      padding: 0 5vw 40px;
+    }
+    .plat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      cursor: pointer; transition: var(--transition);
+    }
+    .plat-card:hover { background: var(--card-hover); border-color: rgba(229,9,20,0.4); transform: translateY(-3px); }
+    .plat-icon { font-size: 2.4rem; }
+    .plat-name { font-size: 0.88rem; font-weight: 700; }
+    .plat-count { font-size: 0.72rem; color: #8888a8; }
+    .genre-section { padding: 0 5vw 56px; }
+    .genre-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR & FOOTER INJECTED BY layout.js -->
+
+<section class="page-hero">
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a><span>›</span><span>Categories</span>
+  </div>
+  <h1>Browse <span class="text-accent">Categories</span></h1>
+  <p>Explore movies and shows by genre, platform, or mood. Find exactly what you're in the mood for.</p>
+</section>
+
+<!-- GENRE CARDS -->
+<section class="section" style="padding-bottom:0">
+  <div class="section-header">
+    <h2 class="section-title">Browse by <span>Genre</span></h2>
+  </div>
+</section>
+<div class="genre-cards" id="genreCards"></div>
+
+<!-- PLATFORMS -->
+<section class="section" style="padding-bottom:0">
+  <div class="section-header">
+    <h2 class="section-title">By <span>Platform</span></h2>
+  </div>
+</section>
+<div class="platform-grid" id="platGrid"></div>
+
+<!-- FILTERED CONTENT -->
+<section class="genre-section">
+  <div class="section-header">
+    <h2 class="section-title" >Action <span>Movies</span></h2>
+    <span class="see-all" onclick="window.location.href='movies.html'">All Movies →</span>
+  </div>
+  <div class="genre-tabs" id="genreTabs"></div>
+  <div class="movies-grid" id="filteredGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px"></div>
+</section>
+
+<script src="../js/main.js"></script>
+<script src="../js/layout.js"></script>
+<script>
+  const GENRE_DATA = [
+    { name:'Action',   emoji:'💥', color:'#8B0000,#1a0a0a', count:18 },
+    { name:'Sci-Fi',   emoji:'🚀', color:'#0a1a3a,#1a0a3a', count:12 },
+    { name:'Drama',    emoji:'🎭', color:'#1a2a0a,#0a1a2a', count:15 },
+    { name:'Thriller', emoji:'😱', color:'#2a1a0a,#1a0a1a', count:10 },
+    { name:'Comedy',   emoji:'😂', color:'#2a2a0a,#0a2a1a', count:8  },
+    { name:'Crime',    emoji:'🔍', color:'#0a0a0a,#1a1a1a', count:11 },
+    { name:'Romance',  emoji:'💕', color:'#3a0a2a,#1a0a1a', count:7  },
+    { name:'Horror',   emoji:'👻', color:'#1a0a0a,#0a0a0a', count:6  },
+  ];
+  const PLAT_DATA = [
+    { name:'Netflix',     emoji:'🅽', count:'120+ titles' },
+    { name:'Prime Video', emoji:'🟡', count:'98+ titles'  },
+    { name:'ZEE5',        emoji:'🟣', count:'76+ titles'  },
+    { name:'JioCinema',   emoji:'🔵', count:'64+ titles'  },
+    { name:'SonyLiv',     emoji:'🟠', count:'55+ titles'  },
+    { name:'YouTube',     emoji:'🔴', count:'40+ titles'  },
+  ];
+
+  let activeGenre = 'Action';
+
+  function buildGenreCards() {
+    document.getElementById('genreCards').innerHTML = GENRE_DATA.map(g => `
+      <div class="genre-card" onclick="filterByGenre('${g.name}')">
+        <div class="gc-bg" style="background:linear-gradient(135deg,${g.color})">${g.emoji}</div>
+        <div class="gc-overlay"><span class="gc-play">▶ Explore</span></div>
+        <div class="gc-label">
+          <div class="gc-name">${g.name}</div>
+          <div class="gc-count">${g.count} titles</div>
+        </div>
+      </div>`).join('');
+  }
+
+  function buildPlatCards() {
+    document.getElementById('platGrid').innerHTML = PLAT_DATA.map(p => `
+      <div class="plat-card" onclick="showToast('Browsing ${p.name}...')">
+        <div class="plat-icon">${p.emoji}</div>
+        <div class="plat-name">${p.name}</div>
+        <div class="plat-count">${p.count}</div>
+      </div>`).join('');
+  }
+
+  function buildGenreTabs() {
+    document.getElementById('genreTabs').innerHTML = GENRE_DATA.map(g => `
+      <div class="chip ${g.name === activeGenre ? 'active' : ''}" onclick="filterByGenre('${g.name}')">${g.emoji} ${g.name}</div>`).join('');
+  }
+
+  function filterByGenre(genre) {
+    activeGenre = genre;
+    buildGenreTabs();
+    const filtered = ALL_CONTENT.filter(m => m.genre === genre);
+    document.getElementById('filteredTitle').innerHTML = `${genre} <span>Titles</span>`;
+    document.getElementById('filteredGrid').innerHTML = filtered.length
+      ? filtered.map(m => buildMovieCard(m, true)).join('')
+      : '<p style="color:var(--text-muted)">No titles found.</p>';
+    document.getElementById('filteredGrid').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+
+  buildGenreCards();
+  buildPlatCards();
+  buildGenreTabs();
+  filterByGenre('Action');
+</script>
+</body>
+</html>

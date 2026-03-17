@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamView – Watch Anything, Anywhere</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    /* ── HOME-SPECIFIC STYLES ─────────────────────────────── */
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 92vh;
+      min-height: 580px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 5vw calc(7vh + 20px);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, #2a0a1a 0%, #0d0d1f 45%, #080810 100%);
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(8, 8, 16, 0.92) 35%, rgba(8, 8, 16, 0.3) 100%),
+        linear-gradient(to top, rgba(8, 8, 16, 0.85) 0%, transparent 50%);
+    }
+
+    /* Animated glow orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.15;
+      animation: orbDrift 12s ease-in-out infinite alternate;
+    }
+
+    .orb1 {
+      width: 600px;
+      height: 600px;
+      background: #e50914;
+      top: -120px;
+      right: 0;
+    }
+
+    .orb2 {
+      width: 400px;
+      height: 400px;
+      background: #7700cc;
+      top: 20%;
+      right: 22%;
+      animation-delay: -5s;
+    }
+
+    .orb3 {
+      width: 320px;
+      height: 320px;
+      background: #ff6b35;
+      bottom: -60px;
+      right: 8%;
+      animation-delay: -9s;
+    }
+
+    @keyframes orbDrift {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(40px, -50px) scale(1.12);
+      }
+    }
+
+    /* Poster mosaic on right */
+    .hero-mosaic {
+      position: absolute;
+      right: 3%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      /* Changed from grid to flex row */
+      gap: 10px;
+      width: 50%;
+      /* Make wider to fit horizontal scrolling */
+      opacity: 0.55;
+      pointer-events: none;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+
+    .mosaic-row {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      animation: scrollLeft 40s linear infinite;
+    }
+
+    .hero-mosaic:hover .mosaic-row {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollLeft {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(calc(-50% - 5px));
+      }
+    }
+
+    .mosaic-tile {
+      border-radius: 8px;
+      aspect-ratio: 2/3;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .mosaic-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 8px 10px;
+    }
+
+    .mosaic-emoji {
+      font-size: 2.2rem;
+    }
+
+    .mosaic-title {
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .mosaic-stars {
+      font-size: 0.55rem;
+      color: #f5c518;
+    }
+
+    /* Hero content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(229, 9, 20, 0.15);
+      border: 1px solid rgba(229, 9, 20, 0.35);
+      color: #e50914;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      line-height: 0.93;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+      animation: fadeUp 0.7s 0.35s ease both;
+    }
+
+    .hero-title .ht-accent {
+      color: #e50914;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #8888a8;
+      line-height: 1.65;
+      margin-bottom: 32px;
+      max-width: 440px;
+      animation: fadeUp 0.7s 0.5s ease both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.65s ease both;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 28px;
+      animation: fadeUp 0.7s 0.8s ease both;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+      color: #f0f0f8;
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: #8888a8;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* HERO SLIDER DOTS */
+    .hero-dots {
+      position: absolute;
+      bottom: 28px;
+      left: 5vw;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot-btn {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dot-btn.active {
+      width: 24px;
+      border-radius: 4px;
+      background: #e50914;
+    }
+
+    /* TRENDING CARD */
+    .trend-card {
+      flex: 0 0 290px;
+      height: 170px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      scroll-snap-align: start;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .trend-card:hover {
+      transform: scale(1.04) translateY(-4px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
+      z-index: 5;
+    }
+
+    .trend-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .trend-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.1) 100%);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .trend-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 4rem;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.1);
+      position: absolute;
+      right: 14px;
+      bottom: 6px;
+    }
+
+    .trend-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .trend-meta {
+      font-size: 0.72rem;
+      color: #8888a8;
+    }
+
+    /* FEATURED BANNER */
+    .featured-banner {
+      margin: 0 5vw;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a0a2e, #2e0a1a, #0a1a2e);
+      padding: 48px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .fb-text h2 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .fb-text p {
+      color: #8888a8;
+      font-size: 0.9rem;
+      max-width: 400px;
+    }
+
+    .fb-cta {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .fb-emoji {
+      font-size: 5rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="hero-mosaic" id="heroMosaic"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">⚡ NOW STREAMING</div>
+      <h1 class="hero-title">
+        WATCH<br />ANYTHING<br /><span class="ht-accent">ANYTIME</span>
+      </h1>
+      <p class="hero-subtitle">
+        Thousands of movies, TV shows & originals from Netflix, Prime Video,
+        ZEE5, JioCinema and more — all in one stunning platform.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" onclick="showToast('▶ Starting featured content...')">▶ &nbsp;Play
+          Now</button>
+        <a href="pages/movies.html" class="btn btn-secondary btn-lg">Browse All</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">500+</span><span class="stat-lbl">Movies</span></div>
+        <div class="stat"><span class="stat-num">6</span><span class="stat-lbl">Platforms</span></div>
+        <div class="stat"><span class="stat-num">4K</span><span class="stat-lbl">Ultra HD</span></div>
+        <div class="stat"><span class="stat-num">FREE</span><span class="stat-lbl">To Browse</span></div>
+      </div>
+    </div>
+    <div class="hero-dots">
+      <button class="dot-btn active"></button>
+      <button class="dot-btn"></button>
+      <button class="dot-btn"></button>
+      <button class="dot-btn"></button>
+    </div>
+  </section>
+
+  <!-- ── PLATFORM TABS ─────────────────────────────────────── -->
+  <div class="platform-tabs" id="platformTabs" style="padding:24px 5vw 0">
+    <div class="platform-tab active" data-p="All" onclick="filterPlatform(this)">All Platforms</div>
+    <div class="platform-tab" data-p="Netflix" onclick="filterPlatform(this)">Netflix</div>
+    <div class="platform-tab" data-p="Prime Video" onclick="filterPlatform(this)">Prime Video</div>
+    <div class="platform-tab" data-p="ZEE5" onclick="filterPlatform(this)">ZEE5</div>
+    <div class="platform-tab" data-p="JioCinema" onclick="filterPlatform(this)">JioCinema</div>
+    <div class="platform-tab" data-p="YouTube" onclick="filterPlatform(this)">YouTube</div>
+  </div>
+
+  <!-- ── TRENDING NOW ──────────────────────────────────────── -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Trending <span>Now</span></h2>
+      <a href="pages/movies.html" class="see-all">See All →</a>
+    </div>
+    <div class="scroll-row" id="trendRow"></div>
+  </section>
+
+  <!-- ── POPULAR MOVIES ────────────────────────────────────── -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header">
+      <h2 class="section-title">Popular <span>Movies</span></h2>
+      <a href="pages/movies.html" class="see-all">See All →</a>
+    </div>
+    <div class="scroll-row" id="moviesRow"></div>
+  </section>
+
+  <!-- ── FEATURED BANNER ───────────────────────────────────── -->
+  <div class="featured-banner">
+    <div class="fb-text">
+      <div class="badge badge-accent" style="margin-bottom:14px">🔥 Featured Collection</div>
+      <h2>Award-Winning<br />Originals</h2>
+      <p>Critically acclaimed shows and films you won't find anywhere else. Curated picks from every major platform.</p>
+      <div class="fb-cta">
+        <a href="pages/categories.html" class="btn btn-primary">Browse Collections</a>
+        <a href="pages/search.html" class="btn btn-secondary">Search Titles</a>
+      </div>
+    </div>
+    <div class="fb-emoji">🏆</div>
+  </div>
+
+  <!-- ── TOP TV SHOWS ──────────────────────────────────────── -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Top <span>TV Shows</span></h2>
+      <a href="pages/movies.html" class="see-all">See All →</a>
+    </div>
+    <div class="scroll-row" id="tvRow"></div>
+  </section>
+
+  <!-- ── BROWSE BY GENRE ───────────────────────────────────── -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header">
+      <h2 class="section-title">Browse by <span>Genre</span></h2>
+      <a href="pages/categories.html" class="see-all">All Genres →</a>
+    </div>
+    <div class="chip-row" id="genreChips"></div>
+    <div class="scroll-row" id="genreRow"></div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script src="js/layout-root.js"></script>
+  <script>
+    // Fix paths for root-level index
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.nav-links a, .mobile-menu a, .footer-col a[href]').forEach(a => {
+        const href = a.getAttribute('href');
+        if (href && href.startsWith('pages/')) return; // already correct
+      });
+    });
+
+    let currentPlatform = 'All';
+    let currentGenre = 'Action';
+
+    /* ── HERO MOSAIC ──────────────────────────────────────── */
+    function buildMosaic() {
+      const mosaicColors = [
+        '#1a1a4e,#4e1a4e', '#1a0a2e,#8B0000', '#0a0a1a,#1a1a2e',
+        '#0d0d2e,#1a3a4e', '#1a2e1a,#2e1a1a', '#3a2a0a,#1a1a0a',
+        '#0a1a3a,#1a0a1a', '#2a1a3a,#1a2a1a', '#3a1a0a,#1a0a0a'
+      ];
+      // Create a single row of items. To make infinite scroll smooth, double the items.
+      const rowItems = ALL_CONTENT.slice(0, 15);
+
+      const renderTile = (m, colorIndex) => {
+        const bg = m.poster ? `<img src="${m.poster}" class="poster-img" style="position:absolute;inset:0;z-index:0;">` : `<div style="position:absolute;inset:0;background:linear-gradient(135deg,${mosaicColors[colorIndex % 9]})"></div>`;
+        const emoji = m.poster ? '' : `<div class="mosaic-emoji">${m.emoji}</div>`;
+        return `
+        <div class="mosaic-tile" style="position:relative;width:120px;">
+          ${bg}
+          <div class="mosaic-inner" style="position:relative;z-index:1;background:linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 70%);">
+            ${emoji}
+            <div style="width:100%;padding-top:10px;">
+              <div class="mosaic-title">${m.title}</div>
+              <div class="mosaic-stars">⭐ ${m.rating}</div>
+            </div>
+          </div>
+        </div>`;
+      };
+
+      const repeatedRow = [...rowItems, ...rowItems];
+      document.getElementById('heroMosaic').innerHTML = `
+      <div class="mosaic-row">
+        ${repeatedRow.map((m, i) => renderTile(m, i)).join('')}
+      </div>`;
+    }
+
+    /* ── TRENDING CARDS ──────────────────────────────────── */
+    function buildTrendCard(m, i) {
+      const bg = m.poster ? `<img src="${m.poster}" class="poster-img" style="position:absolute;inset:0;z-index:0;">` : `<div class="trend-bg" style="background:linear-gradient(135deg,${m.colors})">${m.emoji}</div>`;
+      return `
+      <div class="trend-card" onclick="showToast('▶ ${m.title}')">
+        ${bg}
+        <div class="trend-overlay" style="z-index:1;">
+          <div class="trend-title">${m.title}</div>
+          <div class="trend-meta">${m.platform} &nbsp;·&nbsp; ⭐ ${m.rating}</div>
+        </div>
+        <div class="trend-num" style="z-index:1;">${i + 1}</div>
+      </div>`;
+    }
+
+    /* ── FILTER & RENDER ─────────────────────────────────── */
+    function filterPlatform(el) {
+      currentPlatform = el.dataset.p;
+      document.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      renderAll();
+    }
+
+    function filterContent(arr) {
+      return currentPlatform === 'All' ? arr : arr.filter(m => m.platform === currentPlatform);
+    }
+
+    function renderAll() {
+      const movies = filterContent(MOVIES);
+      const shows = filterContent(TV_SHOWS);
+      const trending = filterContent(ALL_CONTENT).sort((a, b) => b.rating - a.rating).slice(0, 8);
+
+      document.getElementById('trendRow').innerHTML = trending.map((m, i) => buildTrendCard(m, i)).join('') || noResult();
+      document.getElementById('moviesRow').innerHTML = movies.map(m => buildMovieCard(m)).join('') || noResult();
+      document.getElementById('tvRow').innerHTML = shows.map(m => buildMovieCard(m)).join('') || noResult();
+      renderGenre();
+    }
+
+    function noResult() { return '<p style="color:var(--text-muted);font-size:0.85rem;padding:20px 0">No titles found for this platform.</p>'; }
+
+    /* ── GENRES ──────────────────────────────────────────── */
+    function buildGenreChips() {
+      const genres = ['Action', 'Sci-Fi', 'Drama', 'Thriller', 'Comedy', 'Crime'];
+      document.getElementById('genreChips').innerHTML = genres.map(g => `
+      <div class="chip ${g === currentGenre ? 'active' : ''}" onclick="selectGenre(this,'${g}')">${g}</div>`).join('');
+    }
+    function selectGenre(el, g) {
+      currentGenre = g;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      renderGenre();
+    }
+    function renderGenre() {
+      const filtered = ALL_CONTENT.filter(m => m.genre === currentGenre);
+      document.getElementById('genreRow').innerHTML = filtered.map(m => buildMovieCard(m)).join('') || noResult();
+    }
+
+    buildMosaic();
+    buildGenreChips();
+    renderAll();
+  </script>
+</body>
+
+</html>

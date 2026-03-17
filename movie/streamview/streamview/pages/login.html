@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In – StreamView</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+  <style>
+    /* Full-screen split layout */
+    body { overflow-x: hidden; }
+    .login-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* LEFT: Visual Panel */
+    .login-visual {
+      position: relative; overflow: hidden;
+      background: radial-gradient(ellipse at 40% 50%, #2a0a1a 0%, #0d0d20 50%, #080810 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 48px;
+    }
+    .lv-orb {
+      position:absolute; border-radius:50%; filter:blur(80px); opacity:0.2;
+      animation: orbDrift 10s ease-in-out infinite alternate;
+    }
+    .lv-orb1 { width:400px; height:400px; background:#e50914; top:-100px; left:-100px; }
+    .lv-orb2 { width:300px; height:300px; background:#7700cc; bottom:-80px; right:-60px; animation-delay:-5s; }
+    @keyframes orbDrift { from{transform:translate(0,0);} to{transform:translate(30px,-40px);} }
+    .lv-content { position:relative; z-index:2; text-align:center; }
+    .lv-logo { font-family:'Bebas Neue',cursive; font-size:2.8rem; letter-spacing:4px; background:linear-gradient(135deg,#e50914,#ff6b35); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:24px; }
+    .lv-headline { font-family:'Bebas Neue',cursive; font-size:clamp(2rem,4vw,3.2rem); letter-spacing:2px; line-height:0.95; margin-bottom:18px; }
+    .lv-sub { font-size:0.9rem; color:#8888a8; line-height:1.7; max-width:360px; margin:0 auto 32px; }
+    .lv-features { display:flex; flex-direction:column; gap:12px; text-align:left; max-width:300px; margin:0 auto; }
+    .lv-feat { display:flex; align-items:center; gap:12px; font-size:0.84rem; color:#c0c0d8; }
+    .lv-feat-icon { width:32px; height:32px; border-radius:50%; background:rgba(229,9,20,0.15); border:1px solid rgba(229,9,20,0.3); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.9rem; }
+    /* Mini poster grid */
+    .lv-posters { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:32px; opacity:0.6; }
+    .lv-poster { border-radius:8px; aspect-ratio:2/3; display:flex; align-items:center; justify-content:center; font-size:1.5rem; }
+
+    /* RIGHT: Form Panel */
+    .login-form-panel {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 48px; background: var(--bg);
+      position: relative;
+    }
+    .login-form-panel .back-home {
+      position: absolute; top: 24px; left: 28px;
+      font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px;
+      transition: color 0.2s;
+    }
+    .login-form-panel .back-home:hover { color: var(--accent); }
+    .login-box { width: 100%; max-width: 400px; }
+
+    /* TABS */
+    .auth-tabs {
+      display: flex; background: var(--card); border-radius: 50px;
+      padding: 4px; margin-bottom: 32px; border: 1px solid var(--border);
+    }
+    .auth-tab {
+      flex: 1; padding: 9px; border-radius: 50px; text-align: center;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+      color: var(--text-muted);
+    }
+    .auth-tab.active { background: var(--accent); color: #fff; }
+
+    /* SOCIAL LOGIN */
+    .social-logins { display:flex; gap:10px; margin-bottom:24px; }
+    .social-login-btn {
+      flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+      padding:11px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+      font-size:0.82rem; font-weight:600; cursor:pointer; transition:var(--transition);
+    }
+    .social-login-btn:hover { background:var(--card-hover); border-color:rgba(229,9,20,0.3); }
+
+    /* DIVIDER */
+    .or-divider { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+    .or-line { flex:1; height:1px; background:var(--border); }
+    .or-text { font-size:0.75rem; color:var(--text-muted); white-space:nowrap; }
+
+    /* PASSWORD TOGGLE */
+    .password-wrap { position:relative; }
+    .pw-toggle {
+      position:absolute; right:14px; top:50%; transform:translateY(-50%);
+      background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1rem;
+    }
+
+    /* REMEMBER + FORGOT */
+    .form-row-inline { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+    .remember-label { display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-muted); cursor:pointer; }
+    .remember-label input { accent-color: var(--accent); }
+    .forgot-link { font-size:0.8rem; color:var(--accent); transition:opacity 0.2s; }
+    .forgot-link:hover { opacity:0.75; }
+
+    /* TERMS */
+    .terms-note { font-size:0.74rem; color:var(--text-muted); text-align:center; margin-top:16px; line-height:1.6; }
+    .terms-note a { color:var(--accent); }
+
+    /* SUCCESS SCREEN */
+    .login-success { display:none; text-align:center; }
+    .success-icon  { font-size:4rem; margin-bottom:16px; }
+    .login-success h2 { font-family:'Bebas Neue',cursive; font-size:2rem; letter-spacing:2px; margin-bottom:8px; }
+    .login-success p  { color:var(--text-muted); font-size:0.88rem; }
+
+    @media (max-width:900px) {
+      .login-page { grid-template-columns:1fr; }
+      .login-visual { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-page">
+
+  <!-- LEFT VISUAL -->
+  <div class="login-visual">
+    <div class="lv-orb lv-orb1"></div>
+    <div class="lv-orb lv-orb2"></div>
+    <div class="lv-content">
+      <div class="lv-logo">STREAMVIEW</div>
+      <div class="lv-posters" id="lvPosters"></div>
+      <h2 class="lv-headline">Your World<br/>of <span class="text-accent">Cinema</span></h2>
+      <p class="lv-sub">Sign in to save your favourites, pick up where you left off, and get personalised recommendations.</p>
+      <div class="lv-features">
+        <div class="lv-feat"><div class="lv-feat-icon">✓</div> Access 500+ movies & shows</div>
+        <div class="lv-feat"><div class="lv-feat-icon">✓</div> Filter by platform & genre</div>
+        <div class="lv-feat"><div class="lv-feat-icon">✓</div> Save your watchlist</div>
+        <div class="lv-feat"><div class="lv-feat-icon">✓</div> No subscription needed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="login-form-panel">
+    <a href="../index.html" class="back-home">← Back to Home</a>
+
+    <div class="login-box">
+      <!-- TABS -->
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="signinTab" onclick="switchTab('signin')">Sign In</div>
+        <div class="auth-tab"        id="signupTab" onclick="switchTab('signup')">Create Account</div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="login-success" id="loginSuccess">
+        <div class="success-icon">🎉</div>
+        <h2>Welcome Back!</h2>
+        <p id="successMsg">You're now signed in to StreamView.</p>
+        <a href="../index.html" class="btn btn-primary" style="margin-top:24px;width:100%;justify-content:center">
+          ▶ &nbsp;Start Watching
+        </a>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <div id="signinForm">
+        <h2 style="font-family:'Bebas Neue',cursive;font-size:2rem;letter-spacing:2px;margin-bottom:6px">Welcome Back</h2>
+        <p style="color:var(--text-muted);font-size:0.84rem;margin-bottom:24px">Sign in to your StreamView account</p>
+
+        <div class="social-logins">
+          <button class="social-login-btn" onclick="socialLogin('Google')">🔵 Google</button>
+          <button class="social-login-btn" onclick="socialLogin('GitHub')">⌨️ GitHub</button>
+        </div>
+        <div class="or-divider"><div class="or-line"></div><div class="or-text">or continue with email</div><div class="or-line"></div></div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input class="form-input" id="siEmail" type="email" placeholder="you@example.com" oninput="clearErr('siEmailErr')"/>
+          <div class="form-error" id="siEmailErr">Please enter a valid email address.</div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input class="form-input" id="siPassword" type="password" placeholder="Your password" oninput="clearErr('siPasswordErr')" style="padding-right:42px"/>
+            <button class="pw-toggle" onclick="togglePw('siPassword', this)" type="button">👁</button>
+          </div>
+          <div class="form-error" id="siPasswordErr">Password must be at least 6 characters.</div>
+        </div>
+        <div class="form-row-inline">
+          <label class="remember-label"><input type="checkbox" id="remember"/> Remember me</label>
+          <a href="#" class="forgot-link" onclick="showToast('Password reset link sent!')">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="doSignIn()">
+          Sign In →
+        </button>
+        <div class="terms-note">By signing in you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</div>
+      </div>
+
+      <!-- SIGN UP FORM -->
+      <div id="signupForm" style="display:none">
+        <h2 style="font-family:'Bebas Neue',cursive;font-size:2rem;letter-spacing:2px;margin-bottom:6px">Create Account</h2>
+        <p style="color:var(--text-muted);font-size:0.84rem;margin-bottom:24px">Join StreamView — it's free!</p>
+
+        <div class="social-logins">
+          <button class="social-login-btn" onclick="socialLogin('Google')">🔵 Sign up with Google</button>
+        </div>
+        <div class="or-divider"><div class="or-line"></div><div class="or-text">or sign up with email</div><div class="or-line"></div></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="form-group">
+            <label>First Name</label>
+            <input class="form-input" id="suFirst" type="text" placeholder="Arjun" oninput="clearErr('suFirstErr')"/>
+            <div class="form-error" id="suFirstErr">Required.</div>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input class="form-input" id="suLast" type="text" placeholder="Sharma" oninput="clearErr('suLastErr')"/>
+            <div class="form-error" id="suLastErr">Required.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input class="form-input" id="suEmail" type="email" placeholder="you@example.com" oninput="clearErr('suEmailErr')"/>
+          <div class="form-error" id="suEmailErr">Valid email required.</div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input class="form-input" id="suPassword" type="password" placeholder="Min 6 characters" oninput="clearErr('suPasswordErr');updateStrength(this.value)" style="padding-right:42px"/>
+            <button class="pw-toggle" onclick="togglePw('suPassword', this)" type="button">👁</button>
+          </div>
+          <div class="form-error" id="suPasswordErr">Password must be at least 6 characters.</div>
+          <!-- Strength indicator -->
+          <div style="display:flex;gap:4px;margin-top:6px" id="strengthBars">
+            <div style="flex:1;height:3px;border-radius:2px;background:var(--border)" id="sb1"></div>
+            <div style="flex:1;height:3px;border-radius:2px;background:var(--border)" id="sb2"></div>
+            <div style="flex:1;height:3px;border-radius:2px;background:var(--border)" id="sb3"></div>
+            <div style="flex:1;height:3px;border-radius:2px;background:var(--border)" id="sb4"></div>
+          </div>
+          <div style="font-size:0.7rem;color:var(--text-muted);margin-top:3px" id="strengthLabel"></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="doSignUp()">
+          Create Account →
+        </button>
+        <div class="terms-note">By signing up you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/main.js"></script>
+<script>
+  /* ── Build poster mosaic ──────────────────────── */
+  const POSTERS = [
+    {emoji:'🌀',c:'#1a1a4e,#4e1a4e'},{emoji:'⚡',c:'#1a0a2e,#8B0000'},
+    {emoji:'🦇',c:'#0a0a1a,#1a1a2e'},{emoji:'🌌',c:'#0d0d2e,#1a3a4e'},
+    {emoji:'🏜',c:'#3a2a0a,#1a1a0a'},{emoji:'✈️',c:'#0a1a3a,#1a0a1a'},
+    {emoji:'🔥',c:'#3a1a0a,#1a0a0a'},{emoji:'⚗️',c:'#1a2a0a,#0a0a1a'},
+  ];
+  document.getElementById('lvPosters').innerHTML = POSTERS.map(p => `
+    <div class="lv-poster" style="background:linear-gradient(135deg,${p.c})">${p.emoji}</div>`).join('');
+
+  /* ── TAB SWITCH ──────────────────────────────── */
+  function switchTab(tab) {
+    document.getElementById('signinForm').style.display  = tab==='signin' ? 'block' : 'none';
+    document.getElementById('signupForm').style.display  = tab==='signup' ? 'block' : 'none';
+    document.getElementById('signinTab').classList.toggle('active', tab==='signin');
+    document.getElementById('signupTab').classList.toggle('active', tab==='signup');
+  }
+
+  /* ── PASSWORD TOGGLE ──────────────────────────── */
+  function togglePw(id, btn) {
+    const inp = document.getElementById(id);
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    btn.textContent = inp.type === 'password' ? '👁' : '🙈';
+  }
+
+  /* ── PASSWORD STRENGTH ────────────────────────── */
+  function updateStrength(pw) {
+    const bars   = [1,2,3,4].map(i => document.getElementById('sb'+i));
+    const label  = document.getElementById('strengthLabel');
+    let score = 0;
+    if (pw.length >= 6)  score++;
+    if (pw.length >= 10) score++;
+    if (/[A-Z]/.test(pw) && /[0-9]/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+    const colors = ['#e50914','#ff6b35','#f5c518','#00c853'];
+    const labels = ['Weak','Fair','Good','Strong'];
+    bars.forEach((b,i) => b.style.background = i < score ? colors[score-1] : 'var(--border)');
+    label.textContent = pw.length ? labels[Math.min(score-1,3)] || '' : '';
+    label.style.color = pw.length ? colors[Math.min(score-1,3)] : 'var(--text-muted)';
+  }
+
+  /* ── SOCIAL LOGIN ─────────────────────────────── */
+  function socialLogin(provider) {
+    showToast(`🔄 Signing in with ${provider}...`);
+    setTimeout(() => {
+      document.getElementById('signinForm').style.display = 'none';
+      document.getElementById('signupForm').style.display = 'none';
+      document.getElementById('loginSuccess').style.display = 'block';
+      document.getElementById('successMsg').textContent = `Signed in with ${provider}. Welcome to StreamView!`;
+    }, 1500);
+  }
+
+  /* ── SIGN IN ──────────────────────────────────── */
+  function doSignIn() {
+    let valid = true;
+    const email = document.getElementById('siEmail').value;
+    const pw    = document.getElementById('siPassword').value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('siEmailErr').classList.add('visible'); valid=false; }
+    if (pw.length < 6) { document.getElementById('siPasswordErr').classList.add('visible'); valid=false; }
+    if (!valid) return;
+    showToast('🔄 Signing you in...');
+    setTimeout(() => {
+      document.getElementById('signinForm').style.display  = 'none';
+      document.getElementById('loginSuccess').style.display = 'block';
+      document.getElementById('successMsg').textContent = `Welcome back! You're signed in as ${email}`;
+    }, 1200);
+  }
+
+  /* ── SIGN UP ──────────────────────────────────── */
+  function doSignUp() {
+    let valid = true;
+    if (!document.getElementById('suFirst').value.trim()) { document.getElementById('suFirstErr').classList.add('visible'); valid=false; }
+    if (!document.getElementById('suLast').value.trim())  { document.getElementById('suLastErr').classList.add('visible'); valid=false; }
+    const email = document.getElementById('suEmail').value;
+    const pw    = document.getElementById('suPassword').value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('suEmailErr').classList.add('visible'); valid=false; }
+    if (pw.length < 6) { document.getElementById('suPasswordErr').classList.add('visible'); valid=false; }
+    if (!valid) return;
+    showToast('🎉 Creating your account...');
+    setTimeout(() => {
+      document.getElementById('signupForm').style.display  = 'none';
+      document.getElementById('loginSuccess').style.display = 'block';
+      document.getElementById('successMsg').textContent = `Account created! Welcome to StreamView, ${document.getElementById('suFirst').value}!`;
+    }, 1200);
+  }
+
+  function clearErr(id) { document.getElementById(id)?.classList.remove('visible'); }
+</script>
+</body>
+</html>

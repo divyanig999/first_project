@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fire Service Application Form</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#e6e6e6;
+display:flex;
+justify-content:center;
+padding:40px;
+}
+
+h1{
+text-align:center;
+color:#6b1f14;
+margin-bottom:30px;
+}
+
+h3{
+margin-top:20px;
+}
+
+ul{
+margin-left:20px;
+margin-top:10px;
+}
+
+ul li{
+margin-bottom:10px;
+}
+
+input{
+border:none;
+border-bottom:1px solid black;
+outline:none;
+width:250px;
+}
+
+.small{
+width:180px;
+}
+
+input[type="radio"],
+input[type="checkbox"]{
+width:auto;
+margin-left:5px;
+}
+
+textarea{
+width:100%;
+height:80px;
+border:1px solid #ccc;
+margin-top:10px;
+}
+
+input[type="submit"]{
+background-color:#6b1f14;
+color:white;
+border:none;
+padding:10px 20px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Fire Service - Job Application Form</h1>
+
+<!-- FORM START -->
+<form action="#" method="post">
+
+<h3>1. Applicant Details</h3>
+
+<ul>
+
+<li>
+Full Name:
+<input type="text"
+pattern="[A-Za-z ]+"
+title="Name should contain only alphabets"
+required>
+</li>
+
+<li>
+Age:
+<input type="number" min="21" max="35" required>
+</li>
+
+<li>
+Date of Birth:
+<input type="date" required>
+</li>
+
+<li>
+Gender:
+<label><input type="radio" name="gender" required> Male</label>
+<label><input type="radio" name="gender"> Female</label>
+<label><input type="radio" name="gender"> Other</label>
+</li>
+
+<li>
+Contact Information:
+
+<ul>
+
+<li>
+Phone Number:
+<input type="tel"
+pattern="[0-9]{1,13}"
+maxlength="13"
+title="Phone number must contain numbers only (max 13 digits)"
+required
+class="small">
+</li>
+
+<li>
+Email Address:
+<input type="email"
+required
+class="small">
+</li>
+
+</ul>
+
+</li>
+
+</ul>
+
+<h3>2. Experience Details</h3>
+
+<ul>
+
+<li>
+Type of Experience:
+
+<ul>
+
+<li><input type="checkbox"> Place of Fire</li>
+<li><input type="checkbox"> Rescue</li>
+<li><input type="checkbox"> Hazardous Material</li>
+<li><input type="checkbox"> Emergency Response</li>
+<li>
+<input type="checkbox"> Other (Specify):
+<input type="text" class="small">
+</li>
+</ul>
+<li>
+Location:
+<ul>
+<li>
+Address:
+<input type="text" required>
+</li>
+
+<li>
+City:
+<input type="text"
+pattern="[A-Za-z ]+"
+title="City should contain only alphabets"
+class="small"
+required>
+</li>
+
+<li>
+State/Province:
+<input type="text"
+pattern="[A-Za-z ]+"
+title="State should contain only alphabets"
+required>
+</li>
+
+<li>
+Postal Code:
+<input type="text"
+pattern="[1-9]{6}"
+maxlength="6"
+title="PIN code must contain exactly 6 digits from 1-9"
+class="small"
+required>
+</li>
+</ul>
+
+<h3>3. Description of Incident</h3>
+
+<p>Provide a brief description of the incident:</p>
+
+<textarea required></textarea>
+
+<br><br>
+
+<input type="submit" value="Submit Application">
+
+</form>
+<!-- FORM END -->
+
+</div>
+
+</body>
+</html>

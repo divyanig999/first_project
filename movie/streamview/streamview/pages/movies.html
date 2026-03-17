@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movies – StreamView</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+  <style>
+    .filters-bar {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 0 5vw 28px;
+    }
+    .filter-select {
+      padding: 9px 16px; border-radius: 50px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); font-size: 0.82rem; cursor: pointer; outline: none;
+      transition: border-color 0.2s;
+    }
+    .filter-select:focus { border-color: rgba(229,9,20,0.5); }
+    .view-toggle { display: flex; gap: 6px; margin-left: auto; }
+    .view-btn {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--text-muted); font-size: 1rem; cursor: pointer;
+      transition: var(--transition); display: flex; align-items: center; justify-content: center;
+    }
+    .view-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Movie grid */
+    #moviesGrid { padding: 0 5vw; }
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 18px;
+    }
+    .movies-list { display: flex; flex-direction: column; gap: 14px; }
+    .list-card {
+      display: flex; gap: 16px; background: var(--card); border-radius: var(--radius);
+      padding: 14px; cursor: pointer; transition: background var(--transition);
+      border: 1px solid var(--border);
+    }
+    .list-card:hover { background: var(--card-hover); }
+    .list-poster {
+      width: 60px; height: 90px; border-radius: var(--radius-sm); overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+    }
+    .list-info { flex: 1; }
+    .list-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+    .list-meta  { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .list-desc  { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+    .results-count { font-size: 0.82rem; color: var(--text-muted); padding: 0 5vw 16px; }
+  </style>
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span>›</span>
+    <span>Movies</span>
+  </div>
+  <h1>All <span class="text-accent">Movies</span></h1>
+  <p>Browse our complete collection of movies across all platforms, genres, and languages.</p>
+</section>
+
+<!-- PLATFORM CHIPS -->
+<div class="platform-tabs" style="padding:28px 5vw 0" id="platTabs">
+  <div class="platform-tab active" data-p="All"          onclick="setPlatform(this)">All</div>
+  <div class="platform-tab"        data-p="Netflix"      onclick="setPlatform(this)">Netflix</div>
+  <div class="platform-tab"        data-p="Prime Video"  onclick="setPlatform(this)">Prime Video</div>
+  <div class="platform-tab"        data-p="ZEE5"         onclick="setPlatform(this)">ZEE5</div>
+  <div class="platform-tab"        data-p="JioCinema"    onclick="setPlatform(this)">JioCinema</div>
+  <div class="platform-tab"        data-p="YouTube"      onclick="setPlatform(this)">YouTube</div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-bar" style="padding-top:20px">
+  <select class="filter-select" id="genreFilter" onchange="applyFilters()">
+    <option value="All">All Genres</option>
+    <option>Action</option><option>Sci-Fi</option><option>Drama</option>
+    <option>Thriller</option><option>Comedy</option><option>Crime</option>
+    <option>Romance</option><option>Horror</option>
+  </select>
+  <select class="filter-select" id="yearFilter" onchange="applyFilters()">
+    <option value="All">All Years</option>
+    <option>2022</option><option>2021</option><option>2020</option>
+    <option>2019</option><option>2018</option><option>2017</option>
+    <option>2016</option><option>2015</option><option>2010</option><option>2008</option>
+  </select>
+  <select class="filter-select" id="sortFilter" onchange="applyFilters()">
+    <option value="rating">Sort: Rating</option>
+    <option value="year">Sort: Year</option>
+    <option value="title">Sort: Title A–Z</option>
+  </select>
+  <div class="view-toggle">
+    <button class="view-btn active" id="gridBtn" onclick="setView('grid')" title="Grid view">⊞</button>
+    <button class="view-btn"        id="listBtn" onclick="setView('list')" title="List view">☰</button>
+  </div>
+</div>
+
+<div class="results-count" id="resultsCount"></div>
+<div id="moviesGrid"></div>
+<div class="pagination" id="pagination"></div>
+<div style="height:60px"></div>
+
+<script src="../js/main.js"></script>
+<script src="../js/layout.js"></script>
+<script>
+  let currentPlatform = 'All';
+  let currentView     = 'grid';
+  let currentPage     = 1;
+  const PER_PAGE      = 16;
+
+  function setPlatform(el) {
+    currentPlatform = el.dataset.p;
+    document.querySelectorAll('#platTabs .platform-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    currentPage = 1; applyFilters();
+  }
+
+  function applyFilters() {
+    let data = [...MOVIES];
+    const platform = currentPlatform;
+    const genre    = document.getElementById('genreFilter').value;
+    const year     = document.getElementById('yearFilter').value;
+    const sort     = document.getElementById('sortFilter').value;
+    if (platform !== 'All') data = data.filter(m => m.platform === platform);
+    if (genre !== 'All')    data = data.filter(m => m.genre === genre);
+    if (year  !== 'All')    data = data.filter(m => m.year == year);
+    if (sort === 'rating')  data.sort((a,b) => b.rating - a.rating);
+    if (sort === 'year')    data.sort((a,b) => b.year - a.year);
+    if (sort === 'title')   data.sort((a,b) => a.title.localeCompare(b.title));
+
+    document.getElementById('resultsCount').textContent = `Showing ${data.length} titles`;
+    renderMovies(data);
+  }
+
+  function renderMovies(data) {
+    const start = (currentPage - 1) * PER_PAGE;
+    const page  = data.slice(start, start + PER_PAGE);
+    const grid  = document.getElementById('moviesGrid');
+
+    if (currentView === 'grid') {
+      grid.innerHTML = `<div class="movies-grid">${page.map(m => buildMovieCard(m, true)).join('')}</div>`;
+    } else {
+      grid.innerHTML = `<div class="movies-list">${page.map(m => `
+        <div class="list-card" onclick="showToast('▶ Playing: ${m.title}')">
+          <div class="list-poster" style="background:linear-gradient(135deg,${m.colors})">${m.emoji}</div>
+          <div class="list-info">
+            <div class="list-title">${m.title}</div>
+            <div class="list-meta">
+              <span class="card-year">${m.year}</span>
+              <span class="card-rating">⭐ ${m.rating}</span>
+              <span class="card-genre">${m.genre}</span>
+              <span class="card-platform">${m.platform}</span>
+            </div>
+            <div class="list-desc">An acclaimed ${m.genre.toLowerCase()} title available on ${m.platform}. Rated ${m.rating}/10 by audiences worldwide.</div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="align-self:center">▶ Play</button>
+        </div>`).join('')}</div>`;
+    }
+    buildPagination(data.length);
+  }
+
+  function setView(v) {
+    currentView = v;
+    document.getElementById('gridBtn').classList.toggle('active', v==='grid');
+    document.getElementById('listBtn').classList.toggle('active', v==='list');
+    applyFilters();
+  }
+
+  function buildPagination(total) {
+    const pages = Math.ceil(total / PER_PAGE);
+    const pg    = document.getElementById('pagination');
+    if (pages <= 1) { pg.innerHTML = ''; return; }
+    let html = `<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+    for (let i=1; i<=pages; i++) html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+    html += `<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage===pages?'disabled':''}>›</button>`;
+    pg.innerHTML = html;
+  }
+  function goPage(p) { currentPage = p; applyFilters(); window.scrollTo(0,300); }
+
+  applyFilters();
+</script>
+</body>
+</html>

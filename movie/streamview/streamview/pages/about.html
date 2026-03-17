@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – StreamView</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    /* ABOUT BANNER */
+    .about-banner {
+      padding: calc(var(--nav-h) + 60px) 5vw 60px;
+      background: radial-gradient(ellipse at 60% 40%, #1a0a2e 0%, #0a0a1a 60%, #080810 100%);
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-banner-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .about-banner-text h1 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: 3px;
+      line-height: 0.95;
+      margin-bottom: 20px;
+    }
+
+    .about-banner-text p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 500px;
+    }
+
+    .about-banner-visual {
+      flex: 0 0 280px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ab-block {
+      flex: 0 0 calc(50% - 6px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .ab-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 2.2rem;
+      color: var(--accent);
+    }
+
+    .ab-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* MISSION */
+    .mission-section {
+      padding: 72px 5vw;
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .mission-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .mission-text h2 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .mission-text p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .mission-visual {
+      flex: 0 0 320px;
+    }
+
+    .mission-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      text-align: center;
+    }
+
+    .mission-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+    }
+
+    .mission-card h3 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .mission-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* VALUES */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+      padding: 0 5vw 60px;
+    }
+
+    .value-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(229, 9, 20, 0.3);
+    }
+
+    .value-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .value-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .value-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* TEAM */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 0 5vw 60px;
+    }
+
+    .team-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .team-card:hover {
+      border-color: rgba(229, 9, 20, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .team-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border: 2px solid var(--border);
+    }
+
+    .team-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .team-role {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .team-bio {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      padding: 0 5vw 72px;
+    }
+
+    .timeline-list {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline-list::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 36px;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -37px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .tl-year {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .tl-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tl-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 5vw;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BANNER -->
+  <section class="about-banner">
+    <div class="about-banner-text">
+      <div class="badge badge-accent" style="margin-bottom:18px">🎬 Our Story</div>
+      <h1>About<br /><span class="text-accent">Stream</span>View</h1>
+      <p>StreamView is a modern web application designed to simulate a premium OTT platform interface. We aggregate
+        content discovery across all major streaming services to create the ultimate browsing experience.</p>
+      <div style="margin-top:24px">
+        <a href="contact.html" class="btn btn-primary">Get In Touch</a>
+      </div>
+    </div>
+    <div class="about-banner-visual">
+      <div class="ab-block">
+        <div class="ab-num">500+</div>
+        <div class="ab-lbl">Titles</div>
+      </div>
+      <div class="ab-block">
+        <div class="ab-num">6</div>
+        <div class="ab-lbl">Platforms</div>
+      </div>
+      <div class="ab-block">
+        <div class="ab-num">28+</div>
+        <div class="ab-lbl">Genres</div>
+      </div>
+      <div class="ab-block">
+        <div class="ab-num">4K</div>
+        <div class="ab-lbl">Ultra HD</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="mission-section">
+    <div class="mission-text">
+      <div class="badge badge-gold" style="margin-bottom:18px">🎯 Our Mission</div>
+      <h2>One Platform.<br />All Streams.</h2>
+      <p>Our mission is to simplify content discovery in an increasingly fragmented streaming landscape. Instead of
+        juggling multiple apps, StreamView brings everything together in a visually rich, responsive interface.</p>
+      <p>Built as a frontend web development project using HTML5, CSS3 and vanilla JavaScript — StreamView demonstrates
+        modern UI/UX principles without any backend dependency.</p>
+      <a href="movies.html" class="btn btn-outline" style="margin-top:8px">Browse Movies</a>
+    </div>
+    <div class="mission-visual">
+      <div class="mission-card">
+        <div class="mission-icon">🎬</div>
+        <h3>Content First</h3>
+        <p>Every design decision is made to put movies and shows front and center, with minimal friction between you and
+          what you want to watch.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- VALUES -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Our <span>Values</span></h2>
+    </div>
+  </section>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">🎨</div>
+      <div class="value-title">Design Excellence</div>
+      <div class="value-desc">Visually stunning interfaces that rival the best OTT platforms in the industry.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">⚡</div>
+      <div class="value-title">Performance</div>
+      <div class="value-desc">Blazing fast, fully client-side rendered using pure JavaScript with no frameworks.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">📱</div>
+      <div class="value-title">Responsive</div>
+      <div class="value-desc">Seamless experience across desktop, tablet, and mobile devices of all sizes.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">♿</div>
+      <div class="value-title">Accessibility</div>
+      <div class="value-desc">Semantic HTML and thoughtful design to ensure usability for all audiences.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🧹</div>
+      <div class="value-title">Clean Code</div>
+      <div class="value-desc">Well-commented, modular JavaScript and organized CSS following best practices.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🌐</div>
+      <div class="value-title">Open Standards</div>
+      <div class="value-desc">Built entirely on HTML5, CSS3, and ES6 JavaScript — no proprietary dependencies.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+
+
+
+  <script src="../js/main.js"></script>
+  <script src="../js/layout.js"></script>
+</body>
+
+</html>

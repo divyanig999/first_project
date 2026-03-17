@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>StreamView OTT</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:10px;
+width:320px;
+}
+
+h2{
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#e50914;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.link{
+text-align:center;
+margin-top:10px;
+cursor:pointer;
+color:blue;
+}
+
+</style>
+
+<script>
+
+// Show login form
+function showLogin(){
+document.getElementById("signup").style.display="none";
+document.getElementById("login").style.display="block";
+}
+
+// Show signup form
+function showSignup(){
+document.getElementById("login").style.display="none";
+document.getElementById("signup").style.display="block";
+}
+
+// Signup function
+function signupSuccess(){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let pass=document.getElementById("pass").value;
+
+if(name=="" || email=="" || pass==""){
+alert("Please fill all details");
+return;
+}
+
+// store data in local storage
+localStorage.setItem("email",email);
+localStorage.setItem("password",pass);
+
+alert("Account created successfully! Please login.");
+
+showLogin();
+
+}
+
+// Login function
+function loginCheck(){
+
+let loginEmail=document.getElementById("loginEmail").value;
+let loginPass=document.getElementById("loginPass").value;
+
+let storedEmail=localStorage.getItem("email");
+let storedPass=localStorage.getItem("password");
+
+if(loginEmail==storedEmail && loginPass==storedPass){
+
+alert("Login Successful! Welcome to StreamView OTT");
+
+// redirect to home page
+ window.location.href="index.html";
+
+}
+else{
+
+alert("Invalid Email or Password");
+
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIGN UP FORM -->
+<div id="signup">
+
+<h2>Sign Up</h2>
+
+<input type="text" id="name" placeholder="Full Name">
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="password" id="pass" placeholder="Password">
+
+<button onclick="signupSuccess()">Create Account</button>
+
+<p class="link" onclick="showLogin()">
+Already have an account? Login
+</p>
+
+</div>
+
+
+<!-- LOGIN FORM -->
+<div id="login" style="display:none;">
+
+<h2>Login</h2>
+
+<input type="email" id="loginEmail" placeholder="Email">
+
+<input type="password" id="loginPass" placeholder="Password">
+
+<button onclick="loginCheck()">Login</button>
+
+<p class="link" onclick="showSignup()">
+Create new account
+</p>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search – StreamView</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .search-hero {
+      padding: calc(var(--nav-h) + 48px) 5vw 40px;
+      background: linear-gradient(to bottom, var(--surface), var(--bg));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-hero h1 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: 3px;
+      margin-bottom: 24px;
+    }
+
+    .big-search {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 60px;
+      padding: 12px 20px;
+      max-width: 700px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .big-search:focus-within {
+      border-color: rgba(229, 9, 20, 0.5);
+      box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.12);
+    }
+
+    .big-search-icon {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .big-search input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .big-search input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-clear {
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+
+    .search-clear:hover {
+      color: var(--accent);
+    }
+
+    .search-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .search-filters select {
+      padding: 7px 14px;
+      border-radius: 50px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 5vw 16px;
+    }
+
+    .results-info {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .results-info strong {
+      color: var(--text);
+    }
+
+    .results-grid {
+      padding: 0 5vw 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 18px;
+    }
+
+    .empty-state {
+      padding: 80px 5vw;
+      text-align: center;
+    }
+
+    .empty-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .empty-state h3 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .suggestion-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    /* Trending searches */
+    .trending-searches {
+      padding: 28px 5vw 0;
+    }
+
+    .trending-searches h3 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .search-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: var(--transition);
+      margin: 4px;
+    }
+
+    .search-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(229, 9, 20, 0.08);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SEARCH HERO -->
+  <section class="search-hero">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a><span>›</span><span>Search</span>
+    </div>
+    <h1>Search <span class="text-accent">Titles</span></h1>
+    <div class="big-search">
+      <span class="big-search-icon">🔍</span>
+      <input type="text" id="mainSearch" placeholder="Search movies, shows, genres, platforms..."
+        oninput="doSearch(this.value)" autofocus />
+      <span class="search-clear" onclick="clearSearch()" title="Clear">✕</span>
+    </div>
+    <div class="search-filters">
+      <select id="typeFilter" onchange="doSearch(document.getElementById('mainSearch').value)">
+        <option value="all">All Types</option>
+        <option value="movie">Movies</option>
+        <option value="tv">TV Shows</option>
+      </select>
+      <select id="genreFilter2" onchange="doSearch(document.getElementById('mainSearch').value)">
+        <option value="">All Genres</option>
+        <option>Action</option>
+        <option>Sci-Fi</option>
+        <option>Drama</option>
+        <option>Thriller</option>
+        <option>Comedy</option>
+        <option>Crime</option>
+      </select>
+      <select id="ratingFilter" onchange="doSearch(document.getElementById('mainSearch').value)">
+        <option value="">Any Rating</option>
+        <option value="9">9+ ⭐</option>
+        <option value="8">8+ ⭐</option>
+        <option value="7">7+ ⭐</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- TRENDING SEARCHES (shown when no query) -->
+  <div id="trendingSection" class="trending-searches">
+    <h3>🔥 Trending Searches</h3>
+    <div id="trendingTags"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="searchResultsSection" style="display:none">
+    <div class="results-header">
+      <div class="results-info" id="resultsInfo"></div>
+    </div>
+    <div class="results-grid" id="resultsGrid"></div>
+  </div>
+
+  <!-- DEFAULT: FEATURED SECTION -->
+  <div id="defaultSection">
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Top <span>Rated</span></h2>
+      </div>
+      <div class="movies-grid" id="topRatedGrid"
+        style="display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:18px;padding:0 5vw"></div>
+    </section>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    const TRENDING_TAGS = ['Inception', 'Breaking Bad', 'RRR', 'The Batman', 'Dune', 'Money Heist', 'KGF', 'Sacred Games', 'Parasite', 'Dark'];
+
+    function buildTrendingTags() {
+      document.getElementById('trendingTags').innerHTML = TRENDING_TAGS.map(t => `
+      <span class="search-tag" onclick="quickSearch('${t}')">🔍 ${t}</span>`).join('');
+    }
+
+    function quickSearch(q) {
+      document.getElementById('mainSearch').value = q;
+      doSearch(q);
+    }
+
+    function doSearch(q) {
+      const type = document.getElementById('typeFilter').value;
+      const genre = document.getElementById('genreFilter2').value;
+      const rating = parseFloat(document.getElementById('ratingFilter').value) || 0;
+
+      if (!q.trim() && !genre && !rating) {
+        document.getElementById('trendingSection').style.display = 'block';
+        document.getElementById('searchResultsSection').style.display = 'none';
+        document.getElementById('defaultSection').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('trendingSection').style.display = 'none';
+      document.getElementById('defaultSection').style.display = 'none';
+      document.getElementById('searchResultsSection').style.display = 'block';
+
+      let pool = type === 'movie' ? MOVIES : type === 'tv' ? TV_SHOWS : ALL_CONTENT;
+      let results = pool.filter(m => {
+        const matchQ = !q.trim() || m.title.toLowerCase().includes(q.toLowerCase())
+          || m.genre.toLowerCase().includes(q.toLowerCase())
+          || m.platform.toLowerCase().includes(q.toLowerCase());
+        const matchG = !genre || m.genre === genre;
+        const matchR = !rating || m.rating >= rating;
+        return matchQ && matchG && matchR;
+      });
+
+      const info = document.getElementById('resultsInfo');
+      if (q.trim()) info.innerHTML = `<strong>${results.length}</strong> results for "<strong>${q}</strong>"`;
+      else info.innerHTML = `<strong>${results.length}</strong> titles found`;
+
+      if (results.length === 0) {
+        document.getElementById('resultsGrid').innerHTML = `
+        <div class="empty-state" style="grid-column:1/-1">
+          <div class="empty-icon">🎬</div>
+          <h3>No Results Found</h3>
+          <p>Try a different keyword, genre, or clear the filters.</p>
+          <div class="suggestion-chips">
+            ${TRENDING_TAGS.slice(0, 5).map(t => `<span class="chip" onclick="quickSearch('${t}')">${t}</span>`).join('')}
+          </div>
+        </div>`;
+      } else {
+        document.getElementById('resultsGrid').innerHTML = results.map(m => buildMovieCard(m, true)).join('');
+      }
+    }
+
+    // Pre-fill from URL ?q=
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q');
+      if (q) {
+        document.getElementById('mainSearch').value = q;
+        doSearch(q);
+      } else {
+        // Show top rated by default
+        const top = [...ALL_CONTENT].sort((a, b) => b.rating - a.rating).slice(0, 12);
+        document.getElementById('topRatedGrid').innerHTML = top.map(m => buildMovieCard(m, true)).join('');
+      }
+      buildTrendingTags();
+    });
+
+    function clearSearch() {
+      document.getElementById('mainSearch').value = '';
+      doSearch('');
+    }
+  </script>
+</body>
+
+</html>

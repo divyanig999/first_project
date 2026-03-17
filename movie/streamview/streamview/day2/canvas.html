@@ -1,0 +1,105 @@
+
+ <!DOCTYPE html>
+<html>
+<head>
+<title>Canvas Shapes Example</title>
+</head>
+
+<body>
+
+<!-- Canvas for Rectangle -->
+ <h2>Rectangle</h2>
+<canvas id="rectCanvas" width="300" height="100" style="border:2px solid black;"></canvas>
+<br><br>
+
+<!-- Canvas for Circle -->
+ <h2>Circle</h2>
+<canvas id="circleCanvas" width="300" height="150" style="border:2px solid black;"></canvas>
+<br><br>
+
+<!-- Canvas for Line -->
+ <h2>Line</h2>
+<canvas id="lineCanvas" width="400" height="100" style="border:2px solid black;"></canvas>
+
+<!-- Canvas for Triangle -->
+ <h2>Triangle</h2>
+<canvas id="triangleCanvas" width="300" height="150" style="border:2px solid black;"></canvas>
+<br><br>
+
+<!-- Canvas for Text -->
+ <h2>Text on Rectangle</h2>
+ <canvas id="myCanvas" width="200" height="100" style="border:1px solid #d3d3d3;"></canvas>
+
+<script>
+
+/* RECTANGLE DRAWING */
+
+// Get the rectangle canvas element
+var rectCanvas = document.getElementById("rectCanvas");
+var rectCtx = rectCanvas.getContext("2d");
+rectCtx.fillStyle = "pink";
+// Parameters: x-position, y-position, width, height
+rectCtx.fillRect(50, 20, 150, 50);
+
+
+
+/*CIRCLE DRAWING */
+
+// Get the circle canvas element
+var circleCanvas = document.getElementById("circleCanvas");
+var circleCtx = circleCanvas.getContext("2d");
+circleCtx.beginPath();
+// Parameters: centerX, centerY, radius, startAngle, endAngle
+circleCtx.arc(150, 60, 40, 0, 2 * Math.PI);
+circleCtx.fillStyle = "red";
+circleCtx.fill();
+
+/* LINE DRAWING */
+
+// Get the line canvas element
+var lineCanvas = document.getElementById("lineCanvas");
+var lineCtx = lineCanvas.getContext("2d");
+lineCtx.beginPath();
+lineCtx.moveTo(50, 50);
+lineCtx.lineTo(350, 50);
+lineCtx.strokeStyle = "green";
+lineCtx.lineWidth = 5;
+lineCtx.stroke();
+
+
+
+/* TRIANGLE DRAWING */
+
+// Get the triangle canvas element
+var triangleCanvas = document.getElementById("triangleCanvas");
+var triangleCtx = triangleCanvas.getContext("2d");
+triangleCtx.beginPath();
+triangleCtx.moveTo(150, 20);
+triangleCtx.lineTo(50, 120);
+triangleCtx.lineTo(250, 120);
+triangleCtx.closePath();
+triangleCtx.fillStyle = "blue"
+triangleCtx.strokeStyle = "black";
+triangleCtx.fill();
+
+// Draw the triangle border
+triangleCtx.stroke();
+
+//draw a text on the rectangle canvas
+var c = document.getElementById("rectCanvas");
+var ctx = c.getContext("2d");
+ctx.font = "30px Arial";
+ctx.fillText("",10,50);
+
+
+
+
+
+
+</script>
+
+</body>
+</html>
+    
+</body>
+</html>
